@@ -57,6 +57,8 @@ The installer is interactive - it'll ask what you want to install.
 | `/lint` | Run linters |
 | `/fmt` | Format all files |
 | `/pr` | Create pull request with summary |
+| `/process-meetings` | Process meeting transcripts into structured notes |
+| `/start` | Initialize workspace context with memory and meetings |
 
 ### Hooks (Claude Code)
 
@@ -111,6 +113,38 @@ Ralph learns from mistakes:
 3. Same lesson 3+ times → Promoted to permanent rule in CLAUDE.md
 
 Lessons compound. The project gets smarter over time.
+
+## Meeting Pipeline
+
+Automatically process Teams meeting transcripts into structured notes in Claude Code memory.
+
+```
+Teams Meeting → Transcript → OneDrive Sync → Local Mac → claude -p → Memory
+```
+
+### How It Works
+
+1. **Cloud side**: Power Automate flows auto-enable recording and save transcripts to OneDrive
+2. **Local side**: A launchd watcher detects new transcripts in `~/Documents/meeting-transcripts/raw/`
+3. **Processing**: `claude -p` extracts attendees, decisions, action items, and summaries
+4. **Memory**: Structured notes land in `~/.claude/projects/-Users-jbond/memory/meetings/`
+5. **Context**: `/start` surfaces recent meetings; `/process-meetings` handles manual processing
+
+### Install
+
+```bash
+./install/install.sh --meetings
+```
+
+This creates the transcript directories, installs the launchd watcher, and copies the slash commands.
+
+### Cloud Setup
+
+See [docs/meeting-pipeline-setup.md](docs/meeting-pipeline-setup.md) for Power Automate flow configuration, Entra ID app registration, and OneDrive sync setup.
+
+### Manual Fallback
+
+If the automated pipeline isn't set up, download transcripts from the Teams Recap page and drop them in `~/Documents/meeting-transcripts/raw/`, then run `/process-meetings`.
 
 ## Setup
 
@@ -187,8 +221,12 @@ Edit `~/.claude/settings.json` to remove or comment out hooks.
 │   └── *.md
 ├── logs/
 │   ├── sessions.log
-│   └── usage.csv
-└── teams-webhook-url
+│   ├── usage.csv
+│   └── meetings.log
+├── teams-webhook-url
+└── projects/-Users-jbond/memory/meetings/
+    ├── INDEX.md
+    └── YYYY-MM-DD-*.md
 
 # This repo also uses Ralph (bootstrapped)
 dev-tooling/

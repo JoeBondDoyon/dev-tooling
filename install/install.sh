@@ -24,6 +24,7 @@ COMMANDS=false
 RALPH=false
 SOUNDS=false
 NOTIFICATIONS=false
+MEETINGS=false
 
 # Parse arguments
 for arg in "$@"; do
@@ -34,6 +35,7 @@ for arg in "$@"; do
         --ralph) RALPH=true ;;
         --sounds) SOUNDS=true ;;
         --notifications) NOTIFICATIONS=true ;;
+        --meetings) MEETINGS=true ;;
         --help)
             echo "Usage: ./install.sh [OPTIONS]"
             echo ""
@@ -44,6 +46,7 @@ for arg in "$@"; do
             echo "  --hooks          Install all hooks"
             echo "  --sounds         Install sound hooks only"
             echo "  --notifications  Install notification hooks only"
+            echo "  --meetings       Install meeting transcript pipeline"
             echo ""
             echo "Run without options for interactive mode."
             exit 0
@@ -52,7 +55,7 @@ for arg in "$@"; do
 done
 
 # If no flags, go interactive
-if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATIONS; then
+if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATIONS && ! $MEETINGS; then
     echo "What would you like to install?"
     echo ""
     echo "  1) Everything (recommended)"
@@ -81,6 +84,9 @@ if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATION
 
             read -p "Install auto-format/lint/test hooks? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && HOOKS=true
+
+            read -p "Install meeting transcript pipeline? [Y/n] " yn
+            [[ ! "$yn" =~ ^[Nn]$ ]] && MEETINGS=true
             ;;
         *) ALL=true ;;
     esac
@@ -131,6 +137,46 @@ if $ALL || $HOOKS; then
     chmod +x ~/.claude/hooks/*.sh
 fi
 
+# Meeting transcript pipeline
+if $ALL || $MEETINGS; then
+    echo "Installing meeting transcript pipeline..."
+    MEETINGS_MEMORY="$HOME/.claude/projects/-Users-jbond/memory/meetings"
+    MEETINGS_RAW="$HOME/Documents/meeting-transcripts/raw"
+    MEETINGS_PROCESSED="$HOME/Documents/meeting-transcripts/processed"
+
+    mkdir -p "$MEETINGS_RAW"
+    mkdir -p "$MEETINGS_PROCESSED"
+    mkdir -p "$MEETINGS_MEMORY"
+
+    # Initialize INDEX.md if it doesn't exist
+    if [ ! -f "$MEETINGS_MEMORY/INDEX.md" ]; then
+        printf '# Meeting Index\n\n| Date | Title | Attendees | Key Topics |\n|------|-------|-----------|------------|\n' > "$MEETINGS_MEMORY/INDEX.md"
+    fi
+
+    # Copy process-meetings command
+    cp "$REPO_DIR"/commands/process-meetings.md ~/.claude/commands/
+    # Copy updated start command
+    cp "$REPO_DIR"/commands/start.md ~/.claude/commands/
+
+    # Install launchd plist (template placeholders)
+    PLIST_SRC="$REPO_DIR/install/com.devtools.transcript-watcher.plist"
+    PLIST_DST="$HOME/Library/LaunchAgents/com.devtools.transcript-watcher.plist"
+    WATCH_SCRIPT="$REPO_DIR/scripts/watch-transcripts.sh"
+
+    # Make scripts executable
+    chmod +x "$REPO_DIR"/scripts/process-transcript.sh
+    chmod +x "$REPO_DIR"/scripts/watch-transcripts.sh
+
+    # Template the plist with actual paths
+    sed -e "s|__HOME__|$HOME|g" -e "s|__SCRIPT_PATH__|$WATCH_SCRIPT|g" "$PLIST_SRC" > "$PLIST_DST"
+
+    # Load the launchd job (unload first if already loaded)
+    launchctl unload "$PLIST_DST" 2>/dev/null || true
+    launchctl load "$PLIST_DST"
+
+    echo "  Transcript watcher launchd job loaded."
+fi
+
 # Handle settings.json
 if $ALL || $HOOKS || $SOUNDS || $NOTIFICATIONS; then
     echo "Configuring settings.json..."
@@ -168,6 +214,7 @@ echo "Installed:"
 ($ALL || $HOOKS || $SOUNDS) && echo "  - Sound hooks"
 ($ALL || $HOOKS || $NOTIFICATIONS) && echo "  - Notification hooks"
 ($ALL || $HOOKS) && echo "  - Auto-format/lint/test hooks"
+($ALL || $MEETINGS) && echo "  - Meeting transcript pipeline (launchd watcher active)"
 echo ""
 echo "Get started: cd your-project && /ralph"
 echo ""

@@ -1,8 +1,148 @@
 {
-  "goal": "",
-  "fast_checks_default": ["shellcheck scripts/*.sh", "bash -n scripts/*.sh"],
+  "goal": "Meeting transcript pipeline: auto-process Teams transcripts into structured meeting notes in Claude Code memory",
+  "fast_checks_default": ["shellcheck scripts/process-transcript.sh scripts/watch-transcripts.sh", "bash -n scripts/process-transcript.sh scripts/watch-transcripts.sh"],
   "current_task_id": null,
-  "last_completed_task_id": null,
-  "iteration": 0,
-  "tasks": []
+  "last_completed_task_id": 9,
+  "iteration": 9,
+  "tasks": [
+    {
+      "id": 1,
+      "desc": "Create meeting-note.md template",
+      "acceptance_criteria": [
+        "templates/meeting-note.md exists with placeholders for title, date, attendees, duration, projects, summary, decisions, action items, discussion points, and collapsed raw transcript",
+        "Template uses valid markdown with table format for metadata"
+      ],
+      "files": ["templates/meeting-note.md"],
+      "fast_checks": ["test -f templates/meeting-note.md"],
+      "dependencies": [],
+      "priority": 1,
+      "done": true
+    },
+    {
+      "id": 2,
+      "desc": "Create process-transcript.sh that processes a single transcript file via claude -p",
+      "acceptance_criteria": [
+        "scripts/process-transcript.sh accepts a file path argument",
+        "Script calls claude -p with a prompt that extracts: date, attendees, summary, decisions, action items, topics, project tags",
+        "Output is saved to ~/.claude/projects/-Users-jbond/memory/meetings/YYYY-MM-DD-{slug}.md",
+        "Script appends an entry to meetings/INDEX.md",
+        "Script moves raw transcript to processed/ subfolder",
+        "Script passes shellcheck and bash -n"
+      ],
+      "files": ["scripts/process-transcript.sh"],
+      "fast_checks": ["shellcheck scripts/process-transcript.sh", "bash -n scripts/process-transcript.sh"],
+      "dependencies": [1],
+      "priority": 2,
+      "done": true
+    },
+    {
+      "id": 3,
+      "desc": "Create watch-transcripts.sh watcher script for launchd",
+      "acceptance_criteria": [
+        "scripts/watch-transcripts.sh checks ~/Documents/meeting-transcripts/raw/ for new .vtt and .txt files",
+        "Skips files already in processed/",
+        "Runs process-transcript.sh for each new file",
+        "Logs activity to ~/.claude/logs/meetings.log",
+        "Exits cleanly (suitable for periodic launchd execution)",
+        "Script passes shellcheck and bash -n"
+      ],
+      "files": ["scripts/watch-transcripts.sh"],
+      "fast_checks": ["shellcheck scripts/watch-transcripts.sh", "bash -n scripts/watch-transcripts.sh"],
+      "dependencies": [2],
+      "priority": 3,
+      "done": true
+    },
+    {
+      "id": 4,
+      "desc": "Create macOS launchd plist for transcript watcher",
+      "acceptance_criteria": [
+        "install/com.devtools.transcript-watcher.plist is valid XML plist",
+        "Uses WatchPaths on ~/Documents/meeting-transcripts/raw/ for responsive triggering",
+        "Falls back to RunAtLoad + StartInterval 300 as backup",
+        "Logs to ~/.claude/logs/transcript-watcher.log",
+        "References correct script path"
+      ],
+      "files": ["install/com.devtools.transcript-watcher.plist"],
+      "fast_checks": ["plutil -lint install/com.devtools.transcript-watcher.plist"],
+      "dependencies": [3],
+      "priority": 4,
+      "done": true
+    },
+    {
+      "id": 5,
+      "desc": "Create /process-meetings slash command for manual processing",
+      "acceptance_criteria": [
+        "commands/process-meetings.md exists with instructions for Claude to check raw/ folder and process unprocessed transcripts",
+        "Command reports what was processed and what was learned",
+        "Works as fallback when launchd isn't running"
+      ],
+      "files": ["commands/process-meetings.md"],
+      "fast_checks": ["test -f commands/process-meetings.md"],
+      "dependencies": [2],
+      "priority": 5,
+      "done": true
+    },
+    {
+      "id": 6,
+      "desc": "Update /start command to check for recent meeting notes",
+      "acceptance_criteria": [
+        "commands/start.md includes a step to check ~/.claude/projects/-Users-jbond/memory/meetings/ for recent notes",
+        "Reports count of meetings since last session with titles and dates",
+        "Flags any unprocessed transcripts in raw folder"
+      ],
+      "files": ["commands/start.md"],
+      "fast_checks": ["test -f commands/start.md"],
+      "dependencies": [1],
+      "priority": 6,
+      "done": true
+    },
+    {
+      "id": 7,
+      "desc": "Add --meetings flag to install.sh",
+      "acceptance_criteria": [
+        "install/install.sh accepts --meetings flag",
+        "Flag creates ~/Documents/meeting-transcripts/raw/ and processed/ directories",
+        "Creates ~/.claude/projects/-Users-jbond/memory/meetings/ directory",
+        "Initializes meetings/INDEX.md",
+        "Copies process-meetings.md command",
+        "Installs and loads launchd plist",
+        "install.sh passes bash -n"
+      ],
+      "files": ["install/install.sh"],
+      "fast_checks": ["bash -n install/install.sh"],
+      "dependencies": [2, 3, 4, 5],
+      "priority": 7,
+      "done": true
+    },
+    {
+      "id": 8,
+      "desc": "Create meeting-pipeline-setup.md documentation for IT team",
+      "acceptance_criteria": [
+        "docs/meeting-pipeline-setup.md documents Power Automate Flow 1 (auto-enable recording)",
+        "Documents Power Automate Flow 2 (save transcript via Graph API)",
+        "Includes Entra ID app registration steps and required permissions",
+        "Includes OneDrive sync setup instructions",
+        "Includes manual fallback steps"
+      ],
+      "files": ["docs/meeting-pipeline-setup.md"],
+      "fast_checks": ["test -f docs/meeting-pipeline-setup.md"],
+      "dependencies": [],
+      "priority": 8,
+      "done": true
+    },
+    {
+      "id": 9,
+      "desc": "Update README.md with meeting pipeline section",
+      "acceptance_criteria": [
+        "README.md includes a Meeting Pipeline section with overview",
+        "Documents /process-meetings command in slash commands table",
+        "References setup doc for Power Automate configuration"
+      ],
+      "files": ["README.md"],
+      "fast_checks": ["test -f README.md"],
+      "dependencies": [7],
+      "priority": 9,
+      "done": true
+    }
+  ]
 }
