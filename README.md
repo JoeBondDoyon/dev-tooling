@@ -190,6 +190,21 @@ Edit `~/.claude/settings.json` to remove or comment out hooks.
 │   └── usage.csv
 └── teams-webhook-url
 
+# This repo also uses Ralph (bootstrapped)
+dev-tooling/
+├── CLAUDE.md              # Project rules
+├── .cursorrules           # Pointer for Cursor
+├── .github/
+│   └── copilot-instructions.md
+├── docs/
+│   ├── ralph-workflow.md  # Full workflow spec
+│   ├── prd.json           # Tasks and state
+│   ├── plan.md            # Current plan
+│   └── progress.md        # Execution log
+├── lessons/
+│   └── *.md               # Learned lessons
+└── checks.yml             # Policy gates
+
 # Per-project (created by /ralph)
 your-project/
 ├── CLAUDE.md              # Project rules

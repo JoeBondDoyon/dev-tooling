@@ -1,0 +1,8 @@
+{
+  "goal": "",
+  "fast_checks_default": ["shellcheck scripts/*.sh", "bash -n scripts/*.sh"],
+  "current_task_id": null,
+  "last_completed_task_id": null,
+  "iteration": 0,
+  "tasks": []
+}
