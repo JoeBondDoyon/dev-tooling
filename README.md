@@ -140,7 +140,7 @@ This creates the transcript directories, installs the launchd watcher, and copie
 
 ### Cloud Setup
 
-See [docs/meeting-pipeline-setup.md](docs/meeting-pipeline-setup.md) for Power Automate flow configuration, Entra ID app registration, and OneDrive sync setup.
+See [meeting-pipeline/setup.md](meeting-pipeline/setup.md) for Power Automate flow configuration, Entra ID app registration, and OneDrive sync setup.
 
 ### Manual Fallback
 
@@ -239,6 +239,13 @@ dev-tooling/
 │   ├── prd.json           # Tasks and state
 │   ├── plan.md            # Current plan
 │   └── progress.md        # Execution log
+├── meeting-pipeline/      # Meeting transcript pipeline
+│   ├── process-transcript.sh
+│   ├── watch-transcripts.sh
+│   ├── meeting-note.md
+│   ├── process-meetings.md
+│   ├── transcript-watcher.plist
+│   └── setup.md
 ├── lessons/
 │   └── *.md               # Learned lessons
 └── checks.yml             # Policy gates

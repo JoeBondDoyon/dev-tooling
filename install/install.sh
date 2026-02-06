@@ -154,18 +154,18 @@ if $ALL || $MEETINGS; then
     fi
 
     # Copy process-meetings command
-    cp "$REPO_DIR"/commands/process-meetings.md ~/.claude/commands/
+    cp "$REPO_DIR"/meeting-pipeline/process-meetings.md ~/.claude/commands/
     # Copy updated start command
     cp "$REPO_DIR"/commands/start.md ~/.claude/commands/
 
     # Install launchd plist (template placeholders)
-    PLIST_SRC="$REPO_DIR/install/com.devtools.transcript-watcher.plist"
+    PLIST_SRC="$REPO_DIR/meeting-pipeline/transcript-watcher.plist"
     PLIST_DST="$HOME/Library/LaunchAgents/com.devtools.transcript-watcher.plist"
-    WATCH_SCRIPT="$REPO_DIR/scripts/watch-transcripts.sh"
+    WATCH_SCRIPT="$REPO_DIR/meeting-pipeline/watch-transcripts.sh"
 
     # Make scripts executable
-    chmod +x "$REPO_DIR"/scripts/process-transcript.sh
-    chmod +x "$REPO_DIR"/scripts/watch-transcripts.sh
+    chmod +x "$REPO_DIR"/meeting-pipeline/process-transcript.sh
+    chmod +x "$REPO_DIR"/meeting-pipeline/watch-transcripts.sh
 
     # Template the plist with actual paths
     sed -e "s|__HOME__|$HOME|g" -e "s|__SCRIPT_PATH__|$WATCH_SCRIPT|g" "$PLIST_SRC" > "$PLIST_DST"

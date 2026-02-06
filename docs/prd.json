@@ -1,6 +1,6 @@
 {
   "goal": "Meeting transcript pipeline: auto-process Teams transcripts into structured meeting notes in Claude Code memory",
-  "fast_checks_default": ["shellcheck scripts/process-transcript.sh scripts/watch-transcripts.sh", "bash -n scripts/process-transcript.sh scripts/watch-transcripts.sh"],
+  "fast_checks_default": ["shellcheck meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh", "bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh"],
   "current_task_id": null,
   "last_completed_task_id": 9,
   "iteration": 9,

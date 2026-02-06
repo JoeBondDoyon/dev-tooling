@@ -23,7 +23,7 @@ fi
 MEMORY_DIR="$HOME/.claude/projects/-Users-jbond/memory/meetings"
 PROCESSED_DIR="$HOME/Documents/meeting-transcripts/processed"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TEMPLATE_FILE="$(dirname "$SCRIPT_DIR")/templates/meeting-note.md"
+TEMPLATE_FILE="$SCRIPT_DIR/meeting-note.md"
 CLAUDE_BIN="${CLAUDE_BIN:-/opt/homebrew/bin/claude}"
 
 # Ensure directories exist

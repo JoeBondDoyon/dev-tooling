@@ -30,7 +30,7 @@ For each unprocessed transcript file:
    - **Project tags** (SOPHIE, Vuln Genie, PTO Tool, Tribal Platforms, or "General")
    - **Duration** estimate from timestamps (or "Unknown")
    - **Title** (short, 3-6 words)
-3. Write the structured note using the template format from `templates/meeting-note.md` (in the dev-tooling repo)
+3. Write the structured note using the template format from `meeting-pipeline/meeting-note.md` (in the dev-tooling repo)
 4. Save to `~/.claude/projects/-Users-jbond/memory/meetings/YYYY-MM-DD-{slug}.md`
 5. Include the full raw transcript in a collapsed `<details>` section
 6. Update `~/.claude/projects/-Users-jbond/memory/meetings/INDEX.md` — append a row with date, title, attendees, key topics
@@ -60,6 +60,6 @@ If any meetings contain:
 
 ## Notes
 
-- This command does the same work as `scripts/process-transcript.sh` but inline within a Claude session
+- This command does the same work as `meeting-pipeline/process-transcript.sh` but inline within a Claude session
 - Useful as a fallback when the launchd watcher isn't running
 - If the meetings/ directory or INDEX.md don't exist, create them
