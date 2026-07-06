@@ -30,7 +30,7 @@ fi
 
 # Find new files to process
 FOUND=0
-for file in "$RAW_DIR"/*.vtt "$RAW_DIR"/*.txt; do
+for file in "$RAW_DIR"/*.vtt "$RAW_DIR"/*.txt "$RAW_DIR"/*.md; do
     # Skip if glob didn't match (no files)
     [[ -f "$file" ]] || continue
 

@@ -191,7 +191,7 @@ The local pipeline will pick it up automatically (within 5 minutes if launchd is
 4. Check that Flow 2 saves it to OneDrive
 5. Check that OneDrive syncs it to `~/Documents/meeting-transcripts/raw/`
 6. Check `~/.claude/logs/meetings.log` for processing activity
-7. Check `~/.claude/projects/-Users-jbond/memory/meetings/` for the resulting note
+7. Check `~/.claude/projects/-Users-jbond-Documents-code/memory/meetings/` for the resulting note
 
 ---
 

@@ -31,9 +31,9 @@ For each unprocessed transcript file:
    - **Duration** estimate from timestamps (or "Unknown")
    - **Title** (short, 3-6 words)
 3. Write the structured note using the template format from `meeting-pipeline/meeting-note.md` (in the dev-tooling repo)
-4. Save to `~/.claude/projects/-Users-jbond/memory/meetings/YYYY-MM-DD-{slug}.md`
+4. Save to `~/.claude/projects/-Users-jbond-Documents-code/memory/meetings/YYYY-MM-DD-{slug}.md`
 5. Include the full raw transcript in a collapsed `<details>` section
-6. Update `~/.claude/projects/-Users-jbond/memory/meetings/INDEX.md` — append a row with date, title, attendees, key topics
+6. Update `~/.claude/projects/-Users-jbond-Documents-code/memory/meetings/INDEX.md`, append a row with date, title, attendees, key topics
 7. Move the raw transcript to `~/Documents/meeting-transcripts/processed/`
 
 ### Step 3: Report results
@@ -43,12 +43,12 @@ After processing, report:
 ```
 Processed X meeting transcript(s):
 
-1. YYYY-MM-DD — Title
+1. YYYY-MM-DD: Title
    - Attendees: names
    - Key topics: topics
    - Action items: count
 
-Saved to: ~/.claude/projects/-Users-jbond/memory/meetings/
+Saved to: ~/.claude/projects/-Users-jbond-Documents-code/memory/meetings/
 ```
 
 ### Step 4: Surface insights

@@ -20,7 +20,7 @@ if [[ ! -f "$TRANSCRIPT_FILE" ]]; then
 fi
 
 # Paths
-MEMORY_DIR="$HOME/.claude/projects/-Users-jbond/memory/meetings"
+MEMORY_DIR="$HOME/.claude/projects/-Users-jbond-Documents-code/memory/meetings"
 PROCESSED_DIR="$HOME/Documents/meeting-transcripts/processed"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATE_FILE="$SCRIPT_DIR/meeting-note.md"
