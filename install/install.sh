@@ -15,6 +15,7 @@ echo ""
 # Create base directories
 mkdir -p ~/.claude/hooks
 mkdir -p ~/.claude/commands
+mkdir -p ~/.claude/skills
 mkdir -p ~/.claude/logs
 
 # Check for flags
@@ -25,6 +26,7 @@ RALPH=false
 SOUNDS=false
 NOTIFICATIONS=false
 MEETINGS=false
+SKILLS=false
 
 # Parse arguments
 for arg in "$@"; do
@@ -36,6 +38,7 @@ for arg in "$@"; do
         --sounds) SOUNDS=true ;;
         --notifications) NOTIFICATIONS=true ;;
         --meetings) MEETINGS=true ;;
+        --skills) SKILLS=true ;;
         --help)
             echo "Usage: ./install.sh [OPTIONS]"
             echo ""
@@ -47,6 +50,7 @@ for arg in "$@"; do
             echo "  --sounds         Install sound hooks only"
             echo "  --notifications  Install notification hooks only"
             echo "  --meetings       Install meeting transcript pipeline"
+            echo "  --skills         Install personal skills (hard-tasks, priority-check, etc.)"
             echo ""
             echo "Run without options for interactive mode."
             exit 0
@@ -55,7 +59,7 @@ for arg in "$@"; do
 done
 
 # If no flags, go interactive
-if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATIONS && ! $MEETINGS; then
+if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATIONS && ! $MEETINGS && ! $SKILLS; then
     echo "What would you like to install?"
     echo ""
     echo "  1) Everything (recommended)"
@@ -87,6 +91,9 @@ if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATION
 
             read -p "Install meeting transcript pipeline? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && MEETINGS=true
+
+            read -p "Install personal skills (hard-tasks, priority-check, etc.)? [Y/n] " yn
+            [[ ! "$yn" =~ ^[Nn]$ ]] && SKILLS=true
             ;;
         *) ALL=true ;;
     esac
@@ -108,6 +115,19 @@ if $ALL || $COMMANDS; then
     cp "$REPO_DIR"/commands/fmt.md ~/.claude/commands/
     cp "$REPO_DIR"/commands/pr.md ~/.claude/commands/
     cp "$REPO_DIR"/commands/deploy.md ~/.claude/commands/
+    cp "$REPO_DIR"/commands/debug.md ~/.claude/commands/
+    cp "$REPO_DIR"/commands/interview.md ~/.claude/commands/
+    cp "$REPO_DIR"/commands/meeting-prep.md ~/.claude/commands/
+    cp "$REPO_DIR"/commands/status.md ~/.claude/commands/
+fi
+
+if $ALL || $SKILLS; then
+    echo "Installing personal skills..."
+    for skill_dir in "$REPO_DIR"/skills/*/; do
+        skill_name="$(basename "$skill_dir")"
+        mkdir -p ~/.claude/skills/"$skill_name"
+        cp "$skill_dir"/SKILL.md ~/.claude/skills/"$skill_name"/
+    done
 fi
 
 if $ALL || $HOOKS || $SOUNDS; then
@@ -140,7 +160,7 @@ fi
 # Meeting transcript pipeline
 if $ALL || $MEETINGS; then
     echo "Installing meeting transcript pipeline..."
-    MEETINGS_MEMORY="$HOME/.claude/projects/-Users-jbond/memory/meetings"
+    MEETINGS_MEMORY="$HOME/.claude/projects/-Users-jbond-Documents-code/memory/meetings"
     MEETINGS_RAW="$HOME/Documents/meeting-transcripts/raw"
     MEETINGS_PROCESSED="$HOME/Documents/meeting-transcripts/processed"
 
@@ -210,11 +230,12 @@ echo ""
 echo "Installed:"
 ($ALL || $RALPH) && echo "  - /ralph (smart workflow)"
 ($ALL || $RALPH) && echo "  - /deps (dependency checker)"
-($ALL || $COMMANDS) && echo "  - /test, /lint, /fmt, /pr, /deploy"
+($ALL || $COMMANDS) && echo "  - /test, /lint, /fmt, /pr, /deploy, /debug, /interview, /meeting-prep, /status"
 ($ALL || $HOOKS || $SOUNDS) && echo "  - Sound hooks"
 ($ALL || $HOOKS || $NOTIFICATIONS) && echo "  - Notification hooks"
 ($ALL || $HOOKS) && echo "  - Auto-format/lint/test hooks"
 ($ALL || $MEETINGS) && echo "  - Meeting transcript pipeline (launchd watcher active)"
+($ALL || $SKILLS) && echo "  - Personal skills (hard-tasks, priority-check, communication-calibration, decision-rigor, memory)"
 echo ""
 echo "Get started: cd your-project && /ralph"
 echo ""

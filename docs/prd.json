@@ -2,8 +2,9 @@
   "goal": "Meeting transcript pipeline: auto-process Teams transcripts into structured meeting notes in Claude Code memory",
   "fast_checks_default": ["shellcheck meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh", "bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh"],
   "current_task_id": null,
-  "last_completed_task_id": 9,
-  "iteration": 9,
+  "last_completed_task_id": 13,
+  "iteration": 13,
+  "tasks_note": "Tasks 10-13 (2026-07-06): fix memory path drift + backfill local-only commands/skills. See docs/plan.md.",
   "tasks": [
     {
       "id": 1,
@@ -142,6 +143,64 @@
       "fast_checks": ["test -f README.md"],
       "dependencies": [7],
       "priority": 9,
+      "done": true
+    },
+    {
+      "id": 10,
+      "desc": "Commit meeting-pipeline path fix: scripts, process-meetings.md, install.sh",
+      "acceptance_criteria": [
+        "meeting-pipeline/process-transcript.sh and watch-transcripts.sh use -Users-jbond-Documents-code path (already true in working tree, just needed committing)",
+        "meeting-pipeline/process-meetings.md and setup.md references match the corrected path",
+        "install.sh's MEETINGS_MEMORY uses the corrected path",
+        "bash -n passes on all three scripts"
+      ],
+      "files": ["meeting-pipeline/process-transcript.sh", "meeting-pipeline/watch-transcripts.sh", "meeting-pipeline/process-meetings.md", "meeting-pipeline/setup.md", "install/install.sh"],
+      "fast_checks": ["bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh install/install.sh"],
+      "dependencies": [],
+      "priority": 1,
+      "done": true
+    },
+    {
+      "id": 11,
+      "desc": "Reconcile debug.md reproduce-first improvement, wire into install.sh",
+      "acceptance_criteria": [
+        "commands/debug.md keeps its own Step 5 hard-rule wording, gains the reproduce-first addition to Step 1 and the em-dash cleanup",
+        "install.sh's commands block installs debug.md",
+        "Local ~/.claude/commands/debug.md matches the reconciled repo version"
+      ],
+      "files": ["commands/debug.md", "install/install.sh"],
+      "fast_checks": ["bash -n install/install.sh"],
+      "dependencies": [],
+      "priority": 2,
+      "done": true
+    },
+    {
+      "id": 12,
+      "desc": "Add start.md, interview.md, meeting-prep.md, status.md to commands/",
+      "acceptance_criteria": [
+        "All 4 files present under commands/ with corrected memory path where applicable",
+        "start.md matches what install.sh already expects at commands/start.md",
+        "start.md rewritten to describe the actual active memory structure instead of the retired glossary.md/context/ layout"
+      ],
+      "files": ["commands/start.md", "commands/interview.md", "commands/meeting-prep.md", "commands/status.md"],
+      "fast_checks": ["test -f commands/start.md", "test -f commands/interview.md", "test -f commands/meeting-prep.md", "test -f commands/status.md"],
+      "dependencies": [10],
+      "priority": 3,
+      "done": true
+    },
+    {
+      "id": 13,
+      "desc": "Add skills/ directory with 5 skills, add --skills flag to install.sh",
+      "acceptance_criteria": [
+        "skills/hard-tasks, skills/priority-check, skills/communication-calibration, skills/decision-rigor, skills/memory each contain SKILL.md",
+        "skills/memory/SKILL.md rewritten to match the active memory structure, not just repointed",
+        "install.sh has a --skills flag that copies skills/* into ~/.claude/skills/, included in --all and the interactive picker",
+        "bash -n passes on install.sh"
+      ],
+      "files": ["skills/hard-tasks/SKILL.md", "skills/priority-check/SKILL.md", "skills/communication-calibration/SKILL.md", "skills/decision-rigor/SKILL.md", "skills/memory/SKILL.md", "install/install.sh"],
+      "fast_checks": ["bash -n install/install.sh"],
+      "dependencies": [],
+      "priority": 4,
       "done": true
     }
   ]

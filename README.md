@@ -38,6 +38,7 @@ The installer is interactive - it'll ask what you want to install.
 ./install/install.sh --sounds         # Just sound notifications
 ./install/install.sh --notifications  # Desktop + Teams notifications
 ./install/install.sh --commands       # All slash commands
+./install/install.sh --skills         # Personal skills (hard-tasks, priority-check, etc.)
 ```
 
 **See all options:**
@@ -57,8 +58,25 @@ The installer is interactive - it'll ask what you want to install.
 | `/lint` | Run linters |
 | `/fmt` | Format all files |
 | `/pr` | Create pull request with summary |
+| `/deploy` | Deploy to the project's configured destination |
+| `/debug` | Root-cause analysis before proposing a fix |
+| `/interview` | Deep-interview into a spec, Thariq two-phase pattern |
 | `/process-meetings` | Process meeting transcripts into structured notes |
 | `/start` | Initialize workspace context with memory and meetings |
+| `/meeting-prep` | Prep talking points for a recurring meeting |
+| `/status` | Generate a status update for a meeting or 1:1 |
+
+### Skills
+
+Skills are procedural knowledge Claude loads automatically when it recognizes the situation, rather than commands you type. Install with `--skills`.
+
+| Skill | Purpose |
+|-------|---------|
+| `hard-tasks` | How to decompose hard tasks, verify your own work, and decide what to do next |
+| `priority-check` | Checks new work against current active-project priorities pulled live from memory |
+| `communication-calibration` | Matches response depth and tone to the question, strips hedging and filler |
+| `decision-rigor` | Epistemic rigor for ambiguous real-world signal like market validation |
+| `memory` | Extra patterns for the native memory system: shorthand decoding, when to promote a fact |
 
 ### Hooks (Claude Code)
 
@@ -127,7 +145,7 @@ Teams Meeting → Transcript → OneDrive Sync → Local Mac → claude -p → M
 1. **Cloud side**: Power Automate flows auto-enable recording and save transcripts to OneDrive
 2. **Local side**: A launchd watcher detects new transcripts in `~/Documents/meeting-transcripts/raw/`
 3. **Processing**: `claude -p` extracts attendees, decisions, action items, and summaries
-4. **Memory**: Structured notes land in `~/.claude/projects/-Users-jbond/memory/meetings/`
+4. **Memory**: Structured notes land in `~/.claude/projects/-Users-jbond-Documents-code/memory/meetings/` (scoped to the directory sessions run from)
 5. **Context**: `/start` surfaces recent meetings; `/process-meetings` handles manual processing
 
 ### Install
@@ -219,12 +237,14 @@ Edit `~/.claude/settings.json` to remove or comment out hooks.
 │   └── *.sh
 ├── commands/
 │   └── *.md
+├── skills/
+│   └── <name>/SKILL.md
 ├── logs/
 │   ├── sessions.log
 │   ├── usage.csv
 │   └── meetings.log
 ├── teams-webhook-url
-└── projects/-Users-jbond/memory/meetings/
+└── projects/<cwd-slug>/memory/meetings/
     ├── INDEX.md
     └── YYYY-MM-DD-*.md
 

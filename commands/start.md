@@ -1,28 +1,18 @@
 # /start - Initialize Workspace Context
 
-Bootstrap your Claude Code session with persistent memory and context.
+Bootstrap a new setup, or catch up an existing one, then check project context and meeting notes.
 
 ## Instructions
 
-### Step 1: Check Memory System
+### Step 1: Check Memory State
 
-Check for existing memory:
+The native memory system already loads `~/.claude/projects/-Users-jbond-Documents-code/memory/MEMORY.md` (and everything it points to) into every session automatically, no manual check needed for that part.
 
-**Global memory** (persists across all projects):
-- `~/.claude/projects/-Users-jbond/memory/MEMORY.md`
-- `~/.claude/projects/-Users-jbond/memory/glossary.md`
-- `~/.claude/projects/-Users-jbond/memory/people/`
-- `~/.claude/projects/-Users-jbond/memory/projects/`
-- `~/.claude/projects/-Users-jbond/memory/context/`
-- `~/.claude/projects/-Users-jbond/memory/meetings/`
-
-**Project memory** (if in a git repo):
-- `CLAUDE.md` in project root
-- `.claude/` directory
+Look at what's actually there:
+- If `MEMORY.md` is close to a fresh template (little more than headers, no real entries), treat this as a new setup and run the bootstrap flow below.
+- Otherwise, skip straight to Step 3.
 
 ### Step 2: First Run - Bootstrap Memory
-
-If `MEMORY.md` is mostly empty (just template), run the bootstrap flow:
 
 **Ask the user:**
 ```
@@ -39,25 +29,9 @@ What are some acronyms, terms, or shorthand you use at work?
 (e.g., "PSR means Pipeline Status Report", "Todd is Todd Martinez from Finance")
 ```
 
-**Build memory from responses:**
-- Populate `MEMORY.md` with quick-reference info
-- Add detailed entries to `memory/glossary.md`
-- Create people profiles in `memory/people/`
-- Add project info to `memory/projects/`
+**Save what you learn** using the native memory system's own rules: a person becomes `people/<name>.md`, an active focus becomes a `project_*.md` file indexed in MEMORY.md, a standing preference becomes a `feedback_*.md` file. It's one flat structure now, no separate glossary or context folder, see the `memory` skill for the full pattern and a worked example.
 
-### Step 3: Load Existing Memory
-
-If memory exists, read it and confirm:
-```
-I loaded your context:
-- [X] people remembered
-- [X] terms/acronyms known
-- [X] active projects tracked
-
-Ready to help. I'll decode your shorthand like a colleague would.
-```
-
-### Step 4: Project Context
+### Step 3: Project Context
 
 If in a git repo, check for:
 - `CLAUDE.md` (project-specific rules)
@@ -72,9 +46,9 @@ No project CLAUDE.md found. Want me to create one with:
 - Key files and architecture
 ```
 
-### Step 5: Check Meeting Notes
+### Step 4: Check Meeting Notes
 
-Check `~/.claude/projects/-Users-jbond/memory/meetings/` for recent meeting notes.
+Check `~/.claude/projects/-Users-jbond-Documents-code/memory/meetings/` for recent meeting notes.
 
 1. If the `meetings/` directory exists, read `meetings/INDEX.md`
 2. Count meeting notes from the last 7 days (by filename date prefix YYYY-MM-DD)
@@ -87,21 +61,17 @@ Meetings:
 4. Check `~/Documents/meeting-transcripts/raw/` for unprocessed transcript files
 5. If unprocessed files exist, flag them:
 ```
-  ⚠ X unprocessed transcript(s) in raw/ — run /process-meetings to process them
+  X unprocessed transcript(s) in raw/, run /process-meetings to process them
 ```
 6. If no meetings directory exists, skip silently (pipeline not set up yet)
 
-### Step 6: Report Status
+### Step 5: Report Status
 
-Show what's loaded:
 ```
 Session initialized:
 
-Global memory:
-  - People: X contacts
-  - Terms: X definitions
-  - Projects: X active
-  - Meetings: X recent (last 7 days)
+Memory: [X] active projects, [X] people tracked (see MEMORY.md)
+Meetings: X recent (last 7 days)
 
 Project: {name}
   - CLAUDE.md: {yes/no}
@@ -111,39 +81,10 @@ Commands available:
   /ralph - Task workflow
   /deps - Check dependencies
   /process-meetings - Process meeting transcripts
-  /productivity:update - Sync memory
 
 What are you working on today?
 ```
 
-## Memory Lookup Flow
-
-When I encounter unknown terms, I:
-1. Check MEMORY.md (hot cache)
-2. Search memory/glossary.md (full index)
-3. Check memory/people/ and memory/projects/ for details
-4. Ask you if still unknown (then remember it)
-
-## Teaching Me
-
-Anytime you can say:
-- "Remember: X means Y"
-- "Todd is Todd Martinez from Finance"
-- "Add [term] to my glossary"
-
-I'll add it to the appropriate memory file.
-
 ## Files
 
-Global memory location:
-```
-~/.claude/projects/-Users-jbond/memory/
-├── MEMORY.md          # Quick reference (always loaded)
-├── glossary.md        # Full decoder ring
-├── people/            # Contact profiles
-├── projects/          # Project details
-├── context/           # Tools, preferences, processes
-└── meetings/          # Meeting notes from transcripts
-    ├── INDEX.md       # Running log of all meetings
-    └── YYYY-MM-DD-*.md  # Individual meeting notes
-```
+Memory lives at `~/.claude/projects/<cwd-slug>/memory/`, scoped to whatever directory the session actually runs from. See the `memory` skill for the full structure and lookup pattern rather than duplicating it here.

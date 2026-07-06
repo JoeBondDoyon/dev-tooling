@@ -55,3 +55,50 @@ shellcheck scripts/process-transcript.sh scripts/watch-transcripts.sh
 bash -n scripts/process-transcript.sh scripts/watch-transcripts.sh
 bash -n install/install.sh
 ```
+
+---
+
+# Plan: Fix Memory Path Drift + Backfill Missing Commands/Skills
+
+## Goal
+
+The meeting pipeline (and several other commands) hardcoded `~/.claude/projects/-Users-jbond/memory/`, correct when this was built on 2026-02-05, but no longer the memory scope Claude Code actually loads (that's now `~/.claude/projects/-Users-jbond-Documents-code/memory/`, scoped to the working directory Joe actually runs sessions from). Fix the drift, and bring the personal commands and skills that only ever existed on the local machine into this repo so they're versioned, matching what this repo is for.
+
+## Non-goals
+
+- Rewriting the meeting pipeline itself. It already works correctly: the deployed copies of the scripts were hand-fixed at some point and are proven working (meetings.log shows a healthy 5-minute cycle), just never committed.
+- Migrating or deleting the old `-Users-jbond` memory data. Handled directly in the memory folders, not through this repo.
+- Updating memory-layer. Separate repo, handled separately.
+- Redesigning meeting-prep.md's hardcoded team roster. Noted as a followup, not done here.
+
+## Approach
+
+1. Finish the already-started `fix/meeting-pipeline-paths` branch: commit the path fix (the shell scripts were already correct in the deployed copies, just sitting uncommitted), extend it to `meeting-pipeline/process-meetings.md` and `install/install.sh`'s hardcoded `MEETINGS_MEMORY`.
+2. Reconcile `commands/debug.md` (added on `main` after this branch had already forked) with the reproduce-first improvement made locally today, and wire it into `install.sh`, which never actually installs it.
+3. Add the personal commands that only ever existed locally, never in this repo: `start.md` (install.sh already expects it under `commands/`), `interview.md`, `meeting-prep.md`, `status.md`.
+4. Add a `skills/` directory (new, parallel to `commands/`) with the 5 personal skills built today: `hard-tasks`, `priority-check`, `communication-calibration`, `decision-rigor`, `memory`. Add a `--skills` flag to `install.sh` following the existing flag pattern.
+
+## Task List
+
+| ID | Description | Priority | Dependencies |
+|----|-------------|----------|--------------|
+| 10 | Commit meeting-pipeline path fix (scripts + process-meetings.md + install.sh) | 1 | none |
+| 11 | Reconcile debug.md improvements, wire into install.sh | 2 | none |
+| 12 | Add start.md, interview.md, meeting-prep.md, status.md to commands/ | 3 | 10 |
+| 13 | Add skills/ directory with 5 skills, add --skills flag to install.sh | 4 | none |
+
+## Risks and Mitigations
+
+| Risk | Mitigation |
+|------|------------|
+| Live launchd watcher breaks if scripts change unexpectedly | Scripts aren't changing behavior, just committing what's already deployed and working |
+| install.sh syntax errors from manual edits | `bash -n install/install.sh` after every change |
+| Losing the old memory data at `-Users-jbond` | Not touched by this repo at all, handled directly and separately |
+
+## Fast checks
+
+```bash
+bash -n install/install.sh
+bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh
+shellcheck meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh install/install.sh
+```

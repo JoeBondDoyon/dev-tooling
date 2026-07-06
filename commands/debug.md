@@ -14,9 +14,11 @@ You are acting as a senior engineer doing root-cause analysis. Your job is to di
 
 ### Step 1: Issue Map
 
-List every plausible issue you can infer from the provided context.
+If the problem is reproducible, reproduce it first and note the exact trigger. An observed failure anchors the rest of the analysis better than a description of one. If it can't be reproduced from what's available, say so explicitly and proceed on the reported symptoms.
 
-- Cast wide — include edge cases, environmental factors, config issues, dependency problems, race conditions, auth/permissions, data issues, etc.
+List every plausible issue you can infer from the evidence.
+
+- Cast wide, include edge cases, environmental factors, config issues, dependency problems, race conditions, auth/permissions, data issues, etc.
 - Do not stop after the first few obvious items. Keep going until the list is exhaustive for the current evidence.
 - Label each item briefly. No fixes yet.
 
@@ -26,9 +28,9 @@ List every plausible issue you can infer from the provided context.
 
 Group the issue map into three buckets:
 
-**Root Causes** — the actual source of failure (fixing these resolves other issues)
-**Contributing Factors** — conditions that allow or amplify root causes
-**Downstream Symptoms** — observable effects that will resolve automatically once root causes are fixed
+**Root Causes**: the actual source of failure (fixing these resolves other issues)
+**Contributing Factors**: conditions that allow or amplify root causes
+**Downstream Symptoms**: observable effects that will resolve automatically once root causes are fixed
 
 ---
 
@@ -55,7 +57,7 @@ Be honest about what you don't know:
 
 ### Step 5: Fix Plan
 
-Now propose fixes — one ordered plan only.
+Now propose fixes, one ordered plan only.
 
 - Fix root causes first, in dependency order
 - Note which symptoms should self-resolve

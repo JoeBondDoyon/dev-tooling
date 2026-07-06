@@ -55,3 +55,27 @@
 - **Result:** SUCCESS
 - **Commands:** `test -f README.md` → exit 0
 - **Outcome:** Added Meeting Pipeline section to README.md with architecture overview, 5-step how-it-works, install command, link to setup doc, and manual fallback. Added `/process-meetings` and `/start` to slash commands table. Added meetings directory to file structure.
+
+## Iteration 10 — Task 10: Commit meeting-pipeline path fix
+- **Timestamp:** 2026-07-06
+- **Result:** SUCCESS
+- **Commands:** `bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh install/install.sh` → exit 0
+- **Outcome:** The memory scope this repo was built against (`-Users-jbond`) stopped being the one Claude Code actually loads once sessions moved to running from `~/Documents/code` (`-Users-jbond-Documents-code`). The deployed copies of process-transcript.sh and watch-transcripts.sh had already been hand-fixed and were working correctly (meetings.log shows a healthy 5-minute cycle), just never committed. Committed that fix and extended it to meeting-pipeline/process-meetings.md, meeting-pipeline/setup.md, install.sh's MEETINGS_MEMORY, and README.md's architecture description.
+
+## Iteration 11 — Task 11: Reconcile debug.md, wire into install.sh
+- **Timestamp:** 2026-07-06
+- **Result:** SUCCESS
+- **Commands:** `bash -n install/install.sh` → exit 0
+- **Outcome:** commands/debug.md (added on main after this branch forked) gained a reproduce-first addition to Step 1 and an em-dash cleanup, keeping its own Step 5 wording. install.sh never actually installed debug.md despite the file existing, added it to the commands block. Local ~/.claude/commands/debug.md reconciled to match exactly.
+
+## Iteration 12 — Task 12: Add start.md, interview.md, meeting-prep.md, status.md
+- **Timestamp:** 2026-07-06
+- **Result:** SUCCESS
+- **Commands:** `test -f` on all four → exit 0
+- **Outcome:** These existed only on the local machine, never committed anywhere. Added all four to commands/. start.md rewritten (it described a memory structure, glossary.md, context/, that no longer exists now that the native auto-memory system is the actual mechanism, replaced with an accurate description and delegated the full pattern to the memory skill). status.md and meeting-prep.md got the path fix plus a note not to trust the embedded Feb 2026 "Day X of 90" specifics without checking memory first.
+
+## Iteration 13 — Task 13: Add skills/ directory, --skills flag
+- **Timestamp:** 2026-07-06
+- **Result:** SUCCESS
+- **Commands:** `bash -n install/install.sh` → exit 0
+- **Outcome:** Added skills/ (new, parallel to commands/) with hard-tasks, priority-check, communication-calibration, decision-rigor, and memory. The memory skill was rewritten rather than just repointed, it previously documented the same now-nonexistent glossary.md/context/ structure as start.md. Added a --skills flag to install.sh following the existing flag pattern (variable, arg parse, help text, interactive picker question, install block, summary line).
