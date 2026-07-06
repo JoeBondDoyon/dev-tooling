@@ -2,9 +2,9 @@
   "goal": "Meeting transcript pipeline: auto-process Teams transcripts into structured meeting notes in Claude Code memory",
   "fast_checks_default": ["shellcheck meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh", "bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh"],
   "current_task_id": null,
-  "last_completed_task_id": 13,
-  "iteration": 13,
-  "tasks_note": "Tasks 10-13 (2026-07-06): fix memory path drift + backfill local-only commands/skills. See docs/plan.md.",
+  "last_completed_task_id": 15,
+  "iteration": 15,
+  "tasks_note": "Tasks 10-15 (2026-07-06): fix memory path drift, backfill local-only commands/skills, close out followups. See docs/plan.md.",
   "tasks": [
     {
       "id": 1,
@@ -201,6 +201,33 @@
       "fast_checks": ["bash -n install/install.sh"],
       "dependencies": [],
       "priority": 4,
+      "done": true
+    },
+    {
+      "id": 14,
+      "desc": "Fix read -p shellcheck warnings (SC2162) in install.sh",
+      "acceptance_criteria": [
+        "All read -p in install.sh changed to read -rp",
+        "bash -n passes"
+      ],
+      "files": ["install/install.sh"],
+      "fast_checks": ["bash -n install/install.sh"],
+      "dependencies": [],
+      "priority": 1,
+      "done": true
+    },
+    {
+      "id": 15,
+      "desc": "Point meeting-prep.md and status.md rosters at people/ instead of a hardcoded list",
+      "acceptance_criteria": [
+        "people/tom.md, naveen.md, jenny.md, ermelina.md created with the role/context already known",
+        "meeting-prep.md's attendees step points at people/ rather than only a static list",
+        "status.md's audience menu notes to check people/ before trusting the listed names"
+      ],
+      "files": ["commands/meeting-prep.md", "commands/status.md"],
+      "fast_checks": ["test -f commands/meeting-prep.md", "test -f commands/status.md"],
+      "dependencies": [],
+      "priority": 2,
       "done": true
     }
   ]

@@ -19,7 +19,7 @@ Check for recent activity:
 
 ### Step 2: Determine Audience
 
-Ask if not specified:
+Ask if not specified. Check `people/` for the current team roster rather than assuming the names below are still right:
 ```
 Who's this status for?
 1. Greg 1:1

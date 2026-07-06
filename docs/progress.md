@@ -79,3 +79,15 @@
 - **Result:** SUCCESS
 - **Commands:** `bash -n install/install.sh` → exit 0
 - **Outcome:** Added skills/ (new, parallel to commands/) with hard-tasks, priority-check, communication-calibration, decision-rigor, and memory. The memory skill was rewritten rather than just repointed, it previously documented the same now-nonexistent glossary.md/context/ structure as start.md. Added a --skills flag to install.sh following the existing flag pattern (variable, arg parse, help text, interactive picker question, install block, summary line).
+
+## Iteration 14 — Task 14: Fix read -p shellcheck warnings
+- **Timestamp:** 2026-07-06
+- **Result:** SUCCESS
+- **Commands:** `bash -n install/install.sh` → exit 0, `codex review --uncommitted` → exit 0 (clean, only flagged an unrelated pre-existing model ID typo in the untracked, intentionally-uncommitted deployment-guide.md)
+- **Outcome:** All 8 `read -p` in install.sh changed to `read -rp` (SC2162), pre-existing across the whole file, not introduced by this work, fixed while already in the file for other reasons.
+
+## Iteration 15 — Task 15: Point rosters at people/ instead of hardcoding
+- **Timestamp:** 2026-07-06
+- **Result:** SUCCESS
+- **Commands:** `test -f` on both files → exit 0
+- **Outcome:** Tom, Naveen, Jenny, and Ermelina were named in meeting-prep.md and status.md but had no people/ profile anywhere, despite Greg and Phil already having one. Created thin profiles for all four from what these commands already knew about them, then pointed both commands at people/ as the source of truth instead of a list that would drift the same way the memory path did.

@@ -102,3 +102,30 @@ bash -n install/install.sh
 bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh
 shellcheck meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh install/install.sh
 ```
+
+---
+
+# Followup: Loose Ends
+
+## Goal
+
+Close out the followups noted above: the pre-existing `read -p` shellcheck warnings in install.sh, and meeting-prep.md's hardcoded team roster.
+
+## Approach
+
+1. `read -p` to `read -rp` throughout install.sh (SC2162), pre-existing, not introduced by this work, but cheap to fix while here.
+2. Create people profiles for Tom, Naveen, Jenny, Ermelina (previously undocumented despite being named in two commands), then point meeting-prep.md and status.md at `people/` instead of a hardcoded list that will drift the same way the memory path did.
+
+## Task List
+
+| ID | Description | Priority | Dependencies |
+|----|-------------|----------|--------------|
+| 14 | Fix read -p shellcheck warnings in install.sh | 1 | none |
+| 15 | Point meeting-prep.md and status.md rosters at people/ instead of a hardcoded list | 2 | none |
+
+## Fast checks
+
+```bash
+bash -n install/install.sh
+shellcheck install/install.sh
+```

@@ -67,32 +67,32 @@ if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATION
     echo "  3) Just hooks (sounds, notifications, auto-format)"
     echo "  4) Let me pick individually"
     echo ""
-    read -p "Choice [1-4]: " choice
+    read -rp "Choice [1-4]: " choice
 
     case $choice in
         1) ALL=true ;;
         2) RALPH=true ;;
         3) HOOKS=true ;;
         4)
-            read -p "Install /ralph and /deps commands? [Y/n] " yn
+            read -rp "Install /ralph and /deps commands? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && RALPH=true
 
-            read -p "Install other commands (/test, /lint, /fmt, /pr)? [Y/n] " yn
+            read -rp "Install other commands (/test, /lint, /fmt, /pr)? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && COMMANDS=true
 
-            read -p "Install sound hooks? [Y/n] " yn
+            read -rp "Install sound hooks? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && SOUNDS=true
 
-            read -p "Install notification hooks (desktop, Teams)? [Y/n] " yn
+            read -rp "Install notification hooks (desktop, Teams)? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && NOTIFICATIONS=true
 
-            read -p "Install auto-format/lint/test hooks? [Y/n] " yn
+            read -rp "Install auto-format/lint/test hooks? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && HOOKS=true
 
-            read -p "Install meeting transcript pipeline? [Y/n] " yn
+            read -rp "Install meeting transcript pipeline? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && MEETINGS=true
 
-            read -p "Install personal skills (hard-tasks, priority-check, etc.)? [Y/n] " yn
+            read -rp "Install personal skills (hard-tasks, priority-check, etc.)? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && SKILLS=true
             ;;
         *) ALL=true ;;

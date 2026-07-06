@@ -27,17 +27,11 @@ Read memory files:
 - `~/.claude/projects/-Users-jbond-Documents-code/memory/MEMORY.md`
 - `~/.claude/projects/-Users-jbond-Documents-code/memory/sophie-context.md`
 
-The attendees list and "Day X of 90" framing below are a snapshot from Feb 2026. Check MEMORY.md for the current roster and active-project phase before assuming either still holds.
+The "Day X of 90" framing in the template below is a snapshot from Feb 2026, check MEMORY.md for the current active-project phase before assuming it still holds.
 
 ### Step 3: Generate Meeting Prep
 
-**Attendees reminder:**
-- Greg (Head of Innovation & Growth) - your boss
-- Phil (CIO)
-- Tom (President)
-- Naveen (Director of Software Architecture) - tribal platforms
-- Jenny (Sr Product Manager) - tribal platforms
-- Ermelina (Associate Developer) - you delegate to her
+**Attendees reminder:** Check `people/` for the current roster rather than assuming it's fixed, people come and go. As of the last check: Greg (Head of Innovation & Growth, your boss), Phil (CIO), Tom (President), Naveen (Director of Software Architecture, tribal platforms), Jenny (Sr Product Manager, tribal platforms), Ermelina (Associate Developer, you delegate to her). See `people/<name>.md` for anyone you need more context on.
 
 **Meeting prep template:**
 
