@@ -1,0 +1,7 @@
+version: 1
+
+# Active checks: hard constraints verified during execution.
+checks: []
+
+# Proposals: candidate gates from lessons. Not enforced until promoted.
+proposals: []
