@@ -77,6 +77,7 @@ Skills are procedural knowledge Claude loads automatically when it recognizes th
 | `communication-calibration` | Matches response depth and tone to the question, strips hedging and filler |
 | `decision-rigor` | Epistemic rigor for ambiguous real-world signal like market validation |
 | `memory` | Extra patterns for the native memory system: shorthand decoding, when to promote a fact |
+| `delegation` | When and how to hand work to a fork, a fresh agent, or a Workflow, and how to use what comes back |
 
 ### Hooks (Claude Code)
 

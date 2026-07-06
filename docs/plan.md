@@ -129,3 +129,23 @@ Close out the followups noted above: the pre-existing `read -p` shellcheck warni
 bash -n install/install.sh
 shellcheck install/install.sh
 ```
+
+---
+
+# Followup: Delegation Skill
+
+## Goal
+
+Add a sixth skill covering when and how to delegate work well: parallel tool calls, forks, fresh agents, and Workflow, matching the same house style as the other five.
+
+## Task List
+
+| ID | Description | Priority | Dependencies |
+|----|-------------|----------|--------------|
+| 16 | Add skills/delegation/SKILL.md, wire into README skills table | 1 | none |
+
+## Fast checks
+
+```bash
+test -f skills/delegation/SKILL.md
+```

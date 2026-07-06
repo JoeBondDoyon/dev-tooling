@@ -2,9 +2,9 @@
   "goal": "Meeting transcript pipeline: auto-process Teams transcripts into structured meeting notes in Claude Code memory",
   "fast_checks_default": ["shellcheck meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh", "bash -n meeting-pipeline/process-transcript.sh meeting-pipeline/watch-transcripts.sh"],
   "current_task_id": null,
-  "last_completed_task_id": 15,
-  "iteration": 15,
-  "tasks_note": "Tasks 10-15 (2026-07-06): fix memory path drift, backfill local-only commands/skills, close out followups. See docs/plan.md.",
+  "last_completed_task_id": 16,
+  "iteration": 16,
+  "tasks_note": "Tasks 10-16 (2026-07-06): fix memory path drift, backfill local-only commands/skills, close out followups, add delegation skill. See docs/plan.md.",
   "tasks": [
     {
       "id": 1,
@@ -228,6 +228,20 @@
       "fast_checks": ["test -f commands/meeting-prep.md", "test -f commands/status.md"],
       "dependencies": [],
       "priority": 2,
+      "done": true
+    },
+    {
+      "id": 16,
+      "desc": "Add delegation skill (when/how to hand off to fork, fresh agent, or Workflow)",
+      "acceptance_criteria": [
+        "skills/delegation/SKILL.md exists with the same frontmatter convention as the other 5 skills",
+        "README.md skills table includes it",
+        "Local ~/.claude/skills/delegation/SKILL.md matches the repo version exactly"
+      ],
+      "files": ["skills/delegation/SKILL.md", "README.md"],
+      "fast_checks": ["test -f skills/delegation/SKILL.md"],
+      "dependencies": [],
+      "priority": 1,
       "done": true
     }
   ]
