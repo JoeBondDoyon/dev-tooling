@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# stayawake - keep this Mac awake while developing (wraps caffeinate)
+set -euo pipefail
+
+PIDFILE="$HOME/.stayawake.pid"
+
+usage() {
+  cat <<'EOF'
+Usage: stayawake [start [duration] | stop | status]
+
+  start           keep the machine awake (display + idle + system sleep) until `stayawake stop`
+  start <dur>     keep it awake for a limited time, e.g. 90 (minutes), 45m, 2h, 300s
+  stop            cancel and let the machine sleep normally again
+  status          show whether stayawake is currently running
+
+With no arguments, runs `start`.
+EOF
+}
+
+# convert a duration like "90", "45m", "2h", "300s" into seconds (bare number = minutes)
+to_seconds() {
+  local dur="$1"
+  case "$dur" in
+    *h) echo $(( ${dur%h} * 3600 )) ;;
+    *m) echo $(( ${dur%m} * 60 )) ;;
+    *s) echo $(( ${dur%s} )) ;;
+    *)  echo $(( dur * 60 )) ;;
+  esac
+}
+
+running_pid() {
+  if [ -f "$PIDFILE" ]; then
+    local pid
+    pid="$(cat "$PIDFILE")"
+    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+      echo "$pid"
+      return 0
+    fi
+  fi
+  return 1
+}
+
+start() {
+  local dur="${1:-}"
+  local pid
+  if pid="$(running_pid)"; then
+    echo "stayawake already running (pid $pid)"
+    return 0
+  fi
+
+  if [ -n "$dur" ]; then
+    local secs
+    secs="$(to_seconds "$dur")"
+    nohup caffeinate -d -i -s -t "$secs" >/dev/null 2>&1 &
+    disown
+    echo $! > "$PIDFILE"
+    echo "stayawake started (pid $!), will auto-stop in ${secs}s"
+  else
+    nohup caffeinate -d -i -s >/dev/null 2>&1 &
+    disown
+    echo $! > "$PIDFILE"
+    echo "stayawake started (pid $!), run 'stayawake stop' when done"
+  fi
+}
+
+stop() {
+  local pid
+  if pid="$(running_pid)"; then
+    kill "$pid" 2>/dev/null || true
+    rm -f "$PIDFILE"
+    echo "stayawake stopped"
+  else
+    rm -f "$PIDFILE"
+    echo "stayawake is not running"
+  fi
+}
+
+status() {
+  local pid
+  if pid="$(running_pid)"; then
+    echo "stayawake is running (pid $pid)"
+  else
+    echo "stayawake is not running"
+  fi
+}
+
+cmd="${1:-start}"
+case "$cmd" in
+  start) start "${2:-}" ;;
+  stop) stop ;;
+  status) status ;;
+  -h|--help) usage ;;
+  *) usage; exit 1 ;;
+esac
