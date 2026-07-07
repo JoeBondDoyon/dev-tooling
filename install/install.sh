@@ -24,6 +24,7 @@ COMMANDS=false
 RALPH=false
 SOUNDS=false
 NOTIFICATIONS=false
+STAYAWAKE=false
 
 # Parse arguments
 for arg in "$@"; do
@@ -34,6 +35,7 @@ for arg in "$@"; do
         --ralph) RALPH=true ;;
         --sounds) SOUNDS=true ;;
         --notifications) NOTIFICATIONS=true ;;
+        --stayawake) STAYAWAKE=true ;;
         --help)
             echo "Usage: ./install.sh [OPTIONS]"
             echo ""
@@ -44,6 +46,7 @@ for arg in "$@"; do
             echo "  --hooks          Install all hooks"
             echo "  --sounds         Install sound hooks only"
             echo "  --notifications  Install notification hooks only"
+            echo "  --stayawake      Install StayAwake keep-awake CLI + menu bar app (macOS only)"
             echo ""
             echo "Run without options for interactive mode."
             exit 0
@@ -52,7 +55,7 @@ for arg in "$@"; do
 done
 
 # If no flags, go interactive
-if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATIONS; then
+if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATIONS && ! $STAYAWAKE; then
     echo "What would you like to install?"
     echo ""
     echo "  1) Everything (recommended)"
@@ -81,6 +84,9 @@ if ! $ALL && ! $HOOKS && ! $COMMANDS && ! $RALPH && ! $SOUNDS && ! $NOTIFICATION
 
             read -p "Install auto-format/lint/test hooks? [Y/n] " yn
             [[ ! "$yn" =~ ^[Nn]$ ]] && HOOKS=true
+
+            read -p "Install StayAwake keep-awake CLI + menu bar app (macOS only)? [Y/n] " yn
+            [[ ! "$yn" =~ ^[Nn]$ ]] && STAYAWAKE=true
             ;;
         *) ALL=true ;;
     esac
@@ -131,6 +137,23 @@ if $ALL || $HOOKS; then
     chmod +x ~/.claude/hooks/*.sh
 fi
 
+if $ALL || $STAYAWAKE; then
+    if [[ "$(uname)" == "Darwin" ]]; then
+        echo "Installing StayAwake (keep-Mac-awake CLI + menu bar app)..."
+        mkdir -p ~/.local/bin
+        cp "$REPO_DIR"/tools/stayawake/stayawake ~/.local/bin/
+        chmod +x ~/.local/bin/stayawake
+
+        if command -v swiftc &> /dev/null; then
+            "$REPO_DIR"/tools/stayawake/menubar/build.sh
+        else
+            echo "  Skipped menu bar app: swiftc not found (run 'xcode-select --install' for Xcode Command Line Tools, then re-run with --stayawake)"
+        fi
+    else
+        echo "Skipping StayAwake: macOS only."
+    fi
+fi
+
 # Handle settings.json
 if $ALL || $HOOKS || $SOUNDS || $NOTIFICATIONS; then
     echo "Configuring settings.json..."
@@ -168,6 +191,7 @@ echo "Installed:"
 ($ALL || $HOOKS || $SOUNDS) && echo "  - Sound hooks"
 ($ALL || $HOOKS || $NOTIFICATIONS) && echo "  - Notification hooks"
 ($ALL || $HOOKS) && echo "  - Auto-format/lint/test hooks"
+($ALL || $STAYAWAKE) && [[ "$(uname)" == "Darwin" ]] && echo "  - StayAwake (keep-awake CLI + menu bar app)"
 echo ""
 echo "Get started: cd your-project && /ralph"
 echo ""

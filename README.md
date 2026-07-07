@@ -38,6 +38,7 @@ The installer is interactive - it'll ask what you want to install.
 ./install/install.sh --sounds         # Just sound notifications
 ./install/install.sh --notifications  # Desktop + Teams notifications
 ./install/install.sh --commands       # All slash commands
+./install/install.sh --stayawake      # Keep-awake CLI + menu bar app (macOS only)
 ```
 
 **See all options:**
@@ -155,6 +156,25 @@ Quickly scaffold new projects:
 ./scripts/new-project.sh nextjs my-app
 ./scripts/new-project.sh streamlit my-dashboard
 ```
+
+## macOS Utilities
+
+### StayAwake
+
+Menu bar toggle that keeps your Mac from sleeping during a long build, deploy, or other unattended task. Click the menu bar icon to turn it on/off, or drive it from the CLI.
+
+```bash
+./install/install.sh --stayawake
+```
+
+```bash
+stayawake start        # keep awake until stopped
+stayawake start 2h      # keep awake for 2 hours (also accepts minutes or e.g. 300s)
+stayawake stop
+stayawake status
+```
+
+The menu bar app requires Xcode Command Line Tools (`xcode-select --install`) to compile; the CLI itself has no dependencies beyond macOS's built-in `caffeinate`. See [tools/stayawake/README.md](tools/stayawake/README.md) for details.
 
 ## Customization
 
